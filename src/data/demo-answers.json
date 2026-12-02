@@ -10,7 +10,13 @@
   "organizations": 4,
   "locality": 5,
   "speed": 2,
-  "regulated": "yes",
+  "authenticate_users": 4,
+  "confirm_identity": 3,
+  "eu_data": "yes",
+  "california_data": "no",
+  "us_health": "yes",
+  "us_minors": "no",
+  "us_education": "no",
   "public_results": "yes",
   "individual_access": "no",
   "multi_org": "yes",
@@ -20,5 +26,6 @@
   "cross_border": "yes",
   "ml_training": "yes",
   "images": "yes",
-  "prove_fact": "no"
+  "prove_fact": "no",
+  "probabilistic_proof": "no"
 }

@@ -188,83 +188,61 @@ Scores
 	+1
 	+1
 	Release Frequency
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
+	-1
+	+1
+	0
+	0
+	+1
+	+1
 	Resource Constraints
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
+	+1
+	-1
+	0
+	0
+	+1
+	-1
 	Need for Explainability
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
+	+1
+	-1
+	+1
+	+1
+	0
+	-1
 	Number of Organizations
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
+	0
+	0
+	-1
+	0
+	0
+	0
 	Data Must Stay Local
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
+	-1
+	+1
+	+1
+	0
+	+1
+	+1
 	Need for Speed
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
+	-1
+	0
+	+1
+	0
+	+1
+	-1
+	Authenticate Users
+	0
+	0
+	+1
+	+1
+	+1
+	0
+	Confirm User Identity
+	-1
+	-1
+	+1
+	+1
+	+1
+	0
 	
 
 
@@ -273,8 +251,32 @@ Rule
 	Output
 	YES
 	NO
-	The data is regulated (ex. HIPAA, GDPR)
-	YES = Legal always needed
+	The application will store private data of users in the EU
+	YES = Legal always needed (GDPR compliance)
+	
+
+	
+
+	The application will store private data of users in California
+	YES = Legal needed (CCPA compliance)
+	
+
+	
+
+	The application will store protected health information of users in the US
+	YES = Legal needed (HIPAA compliance)
+	
+
+	
+
+	The application will store private data of users known to be under 18 in the US
+	YES = Legal needed (COPPA compliance)
+	
+
+	
+
+	The application will store education data of minors in the US
+	YES = Legal needed (FERPA compliance)
 	
 
 	
@@ -335,6 +337,13 @@ Rule
 
 	Must prove a fact about data without revealing data
 	YES = ZKP, unless 3rd party can verify; NO = ZK ruled out
+	
+
+	
+
+	Proof of access to data can be probabilistic (extremely high likelihood) rather than deterministic.
+	YES = ZKP
+NO =  ZKP ruled out
 	
 
 	

@@ -28,7 +28,7 @@ describe('scoring', () => {
   });
 
   it('require pins a tool to the top at 100%', () => {
-    const r = computeResults({ sensitivity: 1, regulated: 'yes' });
+    const r = computeResults({ sensitivity: 1, us_health: 'yes' });
     expect(r.ranked[0].tool.id).toBe('law');
     expect(r.ranked[0].required).toBe(true);
     expect(r.ranked[0].confidence).toBe(100);
@@ -40,6 +40,11 @@ describe('scoring', () => {
     expect(fl.excluded).toBe(true);
     expect(fl.confidence).toBe(0);
     expect(r.ranked.at(-1)!.tool.id).toBe('fl');
+  });
+
+  it('a deterministic-proof requirement rules out ZKP even when a fact must be proven', () => {
+    const r = computeResults({ prove_fact: 'yes', probabilistic_proof: 'no' });
+    expect(byId(r, 'zkp').excluded).toBe(true);
   });
 
   it('collects notes and warnings from triggered rules', () => {

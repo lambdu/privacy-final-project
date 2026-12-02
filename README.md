@@ -41,10 +41,10 @@ src/
 
 ### The questionnaire
 
-There are 22 questions, asked one at a time with no page reloads:
+There are 29 questions, asked one at a time with no page reloads:
 
-1. **11 rating questions (1–5)**, such as *Data Sensitivity* or *Linkage Risk*. Each one has a **weight per tool**.
-2. **11 yes/no rule questions**, such as *"The data is regulated (ex. HIPAA, GDPR)"*. Each one has **effects** that fire on *yes* or *no*.
+1. **13 rating questions (1–5)**, such as *Data Sensitivity* or *Linkage Risk*. Each one has a **weight per tool**.
+2. **16 yes/no rule questions**, such as *"The application will store private data of users in the EU"*. Each one has **effects** that fire on *yes* or *no*.
 
 Keyboard shortcuts: `1`–`5` for ratings, `Y`/`N` for yes/no, `←` to go back. Progress is saved after every answer. A "Running score" panel under each question shows the tools' scores update live.
 
@@ -82,9 +82,9 @@ Every effect's `text` appears on the results page, along with the question and a
 
 Most changes only touch JSON files in `src/data/`. You don't need to change any code.
 
-### Fill in or change weights
+### Change weights
 
-The brainstorm only set weights for the first four ratings: Data Sensitivity, Linkage Risk, Need for Exact Results, and Distrust of Data Holder. **All other rating weights are `0` and still need to be filled in.** In `questions.json`:
+Each rating question has one weight per tool in `questions.json`. *Public Release* is the only rating not in the brainstorm's score table, so its weights are all `0` and it doesn't affect the result yet.
 
 ```json
 {
@@ -92,7 +92,7 @@ The brainstorm only set weights for the first four ratings: Data Sensitivity, Li
   "label": "Need for Speed",
   "low": "Days or weeks okay",
   "high": "Real-time",
-  "weights": { "anonymization": 0, "dp": 0, "cryptography": -1, "law": 0, "zkp": -1, "fl": 0 }
+  "weights": { "anonymization": -1, "dp": 0, "cryptography": 1, "law": 0, "zkp": 1, "fl": -1 }
 }
 ```
 
