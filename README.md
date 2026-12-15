@@ -50,7 +50,7 @@ Keyboard shortcuts: `1`–`5` for ratings, `Y`/`N` for yes/no, `←` to go back.
 
 ### Scoring (`src/lib/scoring.ts`)
 
-**Ratings.** Each answer adds `weight × (rating − 3)` to each tool's score. Ratings are centered on 3, so a 3 is neutral, a 5 with weight `+1` adds **+2**, and a 1 with weight `+1` adds **−2**. To change the formula, edit `ratingContribution()`.
+**Ratings.** Only the user's highest-rated factors count: a rating of 4 or 5 adds that factor's weight (`+1`, `0` or `−1`) to each tool's score, and ratings of 1 to 3 add nothing. To change the formula, edit `ratingContribution()`.
 
 **Rules.** Each rule effect has a `type`:
 

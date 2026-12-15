@@ -90,14 +90,14 @@ export const allQuestions: Question[] = [
 
 // ---------- Tunables ----------
 
-/** Neutral point of the 1–5 scale. Ratings above it push weights up, below pull down. */
-export const RATING_MIDPOINT = 3;
+/** Only ratings at or above this count toward scores (the user's highest-rated factors). */
+export const RATING_THRESHOLD = 4;
 /** Points added to a tool's score by a `boost` rule effect. */
 export const BOOST_POINTS = 2;
 
 /** How a single rating answer contributes to a tool's score. Change here to change the model. */
 export function ratingContribution(weight: number, rating: number): number {
-  return weight * (rating - RATING_MIDPOINT);
+  return rating >= RATING_THRESHOLD ? weight : 0;
 }
 
 // ---------- Scoring ----------

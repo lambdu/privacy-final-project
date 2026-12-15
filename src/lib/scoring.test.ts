@@ -13,17 +13,18 @@ describe('data', () => {
 });
 
 describe('scoring', () => {
-  it('ratings are centered on 3', () => {
+  it('only ratings of 4 or 5 count, at the factor weight', () => {
     expect(ratingContribution(1, 3)).toBe(0);
-    expect(ratingContribution(1, 5)).toBe(2);
-    expect(ratingContribution(-1, 5)).toBe(-2);
-    expect(ratingContribution(1, 1)).toBe(-2);
+    expect(ratingContribution(1, 4)).toBe(1);
+    expect(ratingContribution(1, 5)).toBe(1);
+    expect(ratingContribution(-1, 5)).toBe(-1);
+    expect(ratingContribution(1, 1)).toBe(0);
   });
 
   it('applies weighted ratings', () => {
     const r = computeResults({ sensitivity: 5 });
-    expect(byId(r, 'dp').score).toBe(2);
-    expect(byId(r, 'anonymization').score).toBe(-2);
+    expect(byId(r, 'dp').score).toBe(1);
+    expect(byId(r, 'anonymization').score).toBe(-1);
     expect(byId(r, 'zkp').score).toBe(0);
   });
 
